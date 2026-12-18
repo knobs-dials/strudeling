@@ -1,8 +1,10 @@
 // Load into strudel.cc REPL (without comments): https://strudel.cc/#CnNldGNwbSgzNSkKJDpzKCJyaW0qNjQiKS5kaXN0b3J0KDEpLnJvb20oMC4wNSkuYmFuaygncm9sYW5kdHI3MDcnKS5zbG93KDgpLmdhaW4oMC4wMykubHBmKDI1MDApIC5nYWluKHBlcmxpbi5yYW5nZSgwLjAzLDAuMDcpKQoKJDpzKCJib25nbyIpLmJlYXQoIjI1LCA0MSwgNTciLCA2NCkucm9vbSgwLjAxKS5zbG93KDgpLmRpc3RvcnQoMS4zKS5nYWluKDEpCgokOnMoImJkIikuYmVhdCgiOSwxMywzMCw0Niw2MyIsNjQpLnJvb20oMC4xMikuYmFuaygnY29uY2VydG1hdGVtZzEnKS5sYXRlKDAuMSkuc2xvdyg4KS5nYWluKDAuMykuZGVsYXkoMC4wMSkKCi8vIHdvbHZlcyBhcmUgaGFyZAokOiBub3RlKCJ%2BIH4gfiB%2BIH4gfiB%2BIH4gfiB%2BIH4gfiB%2BIH4gfiB%2BIH4gfiB%2BIH4gfiBmIzRAMC4xMyA8ZiM1IGU0PkAwLjEgPGYjNSBmNT5AMTIgPGc1IGcjNT5AMC4zMyAiKQogIC5zbG93KDcuNSkKICAucygic2F3dG9vdGgscHVsc2UiKQogIC5wZW52KDIpCiAgLnZvd2VsKCI8dT4iKQogIC5yb29tKDAuMykKICAuZGVsYXkoMC4wMikKICAuYXR0YWNrKDAuMikKICAuZGVjYXkoMC42KQogIC5zdXN0YWluKDAuNykKICAucmVsZWFzZSgwLjA1KQogIC5nYWluKCIwQDAuMSAwLjlAMC4zIDFAMC4xIDAuOTkgMC40IikKICAudmlicmF0bygiMC43IDAuOSAwLjUgMC4zIikKICAudmlibW9kKCI8MC40IDAuNT4iKQogIC5scGYoNzU4MCkKICAuaHBmKDEwMCkKICAucGFuKCI8LjQgMC42IDAuNT4iKQo%3D
 
 //This is imitating:  https://www.youtube.com/watch?v=txiucVjW0lA&list=PLfRrpf7l9k2w91XDbKX0qpcLj4XsxUQLJ&index=5
+// the samples could be picked closer, this was mainly an exercise in wolf.
 
 setcpm(35)
+//tock
 $:s("rim*64").bank('rolandtr707').slow(8)
 .distort(1) //slightly crunchier
 .gain(0.03)
@@ -10,18 +12,20 @@ $:s("rim*64").bank('rolandtr707').slow(8)
 .lpf(2500)                     // more tock than tick
 .gain(perlin.range(0.03,0.07)) // some variation in volume might make it subtly more natural sounding
 
+//thock
 // those .beat numbers come from estimating what happened in eight bars
 $:s("bongo").beat("25, 41, 57", 64).slow(8)
 .room(0.01)
 .distort(1.3).gain(1)
 
+//thud
 $:s("bd").beat("9,13,30,46,63",64).slow(8)
 .bank('concertmatemg1')       // nice thud
 .late(0.1)                    // bonks are off-beat. Could vary this.
 .room(0.12).delay(0.01)       // make it sound slightly bigger
 .gain(0.3)
 
-// wolves are hard
+//howl
 $: note("~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ f#4@0.13 <f#5 e4>@0.1 <f#5 f5>@12 <g5 g#5>@0.33")
   .slow(7.5)
   .s("sawtooth,pulse")              // vaguely voice-like
